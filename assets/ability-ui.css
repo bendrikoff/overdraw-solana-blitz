@@ -1,0 +1,112 @@
+.portrait-game .bot-profile #bot-abilities {
+  --skill-badge-size: 20px;
+  grid-column: 1 / -1;
+  justify-self: start;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+.portrait-game .bot-profile #bot-abilities .ability-card {
+  display: inline-grid;
+  grid-template-columns: var(--skill-badge-size) max-content;
+  align-items: center;
+  justify-content: start;
+  gap: 6px;
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  height: calc(var(--skill-badge-size) + 4px);
+  min-height: 0;
+  padding: 0 7px 0 3px;
+  border: 1px solid #8f8962;
+  border-radius: 3px;
+  background: #182e30;
+  box-shadow: 0 1px 0 #071a17;
+  transform: none;
+  animation: none;
+}
+.portrait-game .bot-profile #bot-abilities .ability-card b {
+  position: static;
+  margin: 0;
+  font: 700 9px/1 system-ui, sans-serif;
+  letter-spacing: .3px;
+  color: #f2e4c6;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.portrait-game .bot-profile #bot-abilities .badge-symbol {
+  display: block;
+  width: var(--skill-badge-size);
+  height: var(--skill-badge-size);
+  object-fit: contain;
+  image-rendering: auto;
+  color: var(--ability-color);
+}
+.portrait-game .bot-profile #bot-abilities .ability-card.used {
+  opacity: 1;
+  filter: saturate(.65);
+  border-color: #687968;
+}
+.portrait-game .table #player-abilities .ability-card {
+  --skill-art-size: 54px;
+  display: grid;
+  place-items: center;
+  grid-template: 1fr / 1fr;
+  position: relative;
+  width: var(--skill-art-size);
+  min-width: var(--skill-art-size);
+  height: var(--skill-art-size);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+  animation: none;
+  transform: none;
+  overflow: visible;
+}
+.portrait-game .table #player-abilities .charm-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 2px 0 #0a2721);
+  pointer-events: none;
+}
+.portrait-game .table #player-abilities .ability-card:disabled,
+.portrait-game .table #player-abilities .ability-card.used {
+  opacity: 1;
+  filter: none;
+}
+.portrait-game .table #player-abilities .ability-card.used .charm-art {
+  filter: saturate(.57) brightness(.89) drop-shadow(0 2px 0 #0a2721);
+}
+.portrait-game .table #player-abilities .spent-mark {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #ccb78c;
+  border-radius: 50%;
+  background: #233e39;
+  color: #ffecbe;
+}
+.portrait-game .table #player-abilities .spent-mark svg { width: 10px; height: 10px; }
+
+@media (min-width: 375px) and (min-height: 680px) {
+  .portrait-game .table #player-abilities .ability-card { --skill-art-size: 60px; }
+  .portrait-game .bot-profile #bot-abilities { --skill-badge-size: 22px; }
+}
+@media (min-width: 410px) and (min-height: 760px) {
+  .portrait-game .table #player-abilities .ability-card { --skill-art-size: 66px; }
+  .portrait-game .bot-profile #bot-abilities { --skill-badge-size: 24px; }
+}

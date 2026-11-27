@@ -1,0 +1,32 @@
+#setup-dialog .blitz-mode-note {margin:4px 0 8px;color:#d4dac2;font:12px/1.35 system-ui,sans-serif}
+#blitz-round-notice {width:min(90vw,330px);padding:18px;border:1px solid #cbab75;border-radius:7px;background:#17342c;color:#f4e5c8;font:14px/1.45 system-ui,sans-serif}
+#blitz-round-notice::backdrop {background:#061510dc}
+#blitz-round-notice h2 {margin:0 0 8px;font-size:19px;color:#f1d198}
+#blitz-round-notice button {margin:5px 5px 0 0;padding:8px;color:#efe8cf;background:#2a483a;border:1px solid #8e926f;border-radius:4px;cursor:pointer;font:inherit}
+#blitz-receipt {display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;font:600 12px/1.4 system-ui,sans-serif}
+#blitz-receipt:empty {display:none}
+#blitz-receipt p {width:100%;margin:3px;color:#d7e9bf}
+#blitz-receipt a {color:#ffdc95}
+#escrow-dialog {width:min(29rem,calc(100% - 20px));box-sizing:border-box;max-height:90dvh;border:1px solid #aa9061;border-radius:8px;padding:20px;background:#1c332b;color:#f3e7c8;text-align:left;}
+#escrow-dialog h2 {margin:6px 0 16px;font-size:19px;}
+#escrow-dialog form {float:right;}
+#escrow-dialog p,#escrow-links {font:14px/1.5 system-ui,sans-serif;}
+#escrow-links {display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;}
+#escrow-links a {color:#eed191;text-underline-offset:3px;}
+#setup-dialog #connect-balance,#setup-dialog .coin-receipt-entry,#escrow-dialog button {padding:7px 10px;color:#f2dfb1;background:#203b30;border:1px solid #8e805e;border-radius:4px;font:600 13px/1.3 system-ui,sans-serif;cursor:pointer;}
+#setup-dialog .coin-receipt-entry {margin-top:8px;}
+[data-last-escrow][hidden],#escrow-recover[hidden],#escrow-dialog:not([open]) {display:none!important;}
+
+#blitz-round-notice:not(.is-searching) {box-sizing:border-box;max-height:calc(100dvh - 24px);overflow:auto}
+#blitz-round-notice:not(.is-searching) > p[role="status"] {margin:10px 0;color:#e0e6d6;font:500 14px/1.45 system-ui,sans-serif;letter-spacing:normal}
+#blitz-round-notice .stake-balance-link:not([hidden]) {display:block;margin:10px 0;color:#f4d389;text-underline-offset:3px;font:600 13px/1.4 system-ui,sans-serif}
+#blitz-round-notice .stake-phantom-guide:not([hidden]) {display:grid;gap:3px;margin:10px 0;padding:9px 11px;border-left:3px solid #baabec;background:#233a33;text-align:left;color:#e7e5f0;font:13px/1.4 system-ui,sans-serif;letter-spacing:normal}
+#blitz-round-notice .stake-phantom-guide a {width:fit-content;color:#d8cafa;text-underline-offset:3px}
+
+#blitz-round-notice .stake-mark:not([hidden]) {
+  display:inline-flex; justify-content:center; align-items:center; min-width:64px; padding:3px 6px;
+  border:1px solid #627768; border-radius:4px; background:#142a22; color:#c8d2bc;
+  white-space:nowrap; font:600 12px/1.2 system-ui,sans-serif;
+}
+#blitz-round-notice .stake-mark[data-signed="true"] {color:#b7f1bf; border-color:#548d69; background:#163c29;}
+#blitz-round-notice .duel-avatars:has(.stake-mark:not([hidden])) {gap:20px;}

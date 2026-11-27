@@ -1,0 +1,847 @@
+/* Collection & Packs — kept inside the native dialog so the live table retains its own layout. */
+#collection-dialog {
+  --collection-ui-font: "Segoe UI", system-ui, sans-serif;
+  --collection-ink: #f6e9c9;
+  --collection-muted: #c1c5ae;
+  --collection-gold: #e4bd73;
+  --collection-line: #516051;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(31rem, calc(100% - 1rem));
+  max-width: none;
+  max-height: calc(100vh - 1rem);
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #657259 #172824;
+  color: var(--collection-ink);
+  font-family: inherit;
+  line-height: 1.4;
+  text-align: left;
+  color-scheme: dark;
+  background: linear-gradient(150deg, #203832, #172b26 50%, #14231f);
+  border: 1px solid #b49662;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 3px #273c32, 0 14px 48px #0009;
+}
+
+#collection-dialog:not([open]),
+#collection-dialog [hidden] {
+  display: none !important;
+}
+
+#collection-dialog::backdrop {
+  background: rgb(5 12 11 / 83%);
+}
+
+#collection-dialog *,
+#collection-dialog *::before,
+#collection-dialog *::after {
+  box-sizing: border-box;
+}
+
+#collection-dialog .collection-panel {
+  display: grid;
+  gap: 12px;
+  padding: clamp(13px, 3.5vw, 20px);
+}
+
+#collection-dialog .collection-panel > :not(.collection-heading),
+#collection-dialog .collection-heading button {
+  font-family: var(--collection-ui-font);
+}
+
+#collection-dialog .collection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #58624f;
+}
+
+#collection-dialog :is(h2, h3, p) {
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  text-wrap: pretty;
+}
+
+#collection-dialog .collection-heading h2 {
+  min-width: 0;
+  color: #f5dfae;
+  font-size: clamp(19px, 5.5vw, 27px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: .015em;
+}
+
+#collection-dialog h3 {
+  color: #f3dbab;
+  font-size: clamp(16px, 4vw, 20px);
+  line-height: 1.25;
+}
+
+#collection-dialog button {
+  font-family: var(--collection-ui-font);
+  touch-action: manipulation;
+}
+
+#collection-dialog button:enabled {
+  cursor: pointer;
+}
+
+#collection-dialog button:focus-visible {
+  outline: 2px solid #ffdf90;
+  outline-offset: 2px;
+}
+
+#collection-dialog .collection-close,
+#collection-dialog .collection-secondary {
+  min-width: 44px;
+  min-height: 42px;
+  padding: 6px 10px;
+  color: var(--collection-ink);
+  font-size: 14px;
+  line-height: 1;
+  background: #1a2c28;
+  border: 1px solid #788470;
+  border-radius: 4px;
+}
+
+#collection-dialog .collection-close {
+  flex: 0 0 auto;
+}
+
+#collection-dialog .collection-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: #101e1b;
+  border: 1px solid #46594c;
+  border-radius: 5px;
+}
+
+#collection-dialog .collection-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 8px;
+  color: var(--collection-muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+#collection-dialog .collection-tab[aria-selected="true"] {
+  color: #ffedc4;
+  background: #30473a;
+  border-color: #91815b;
+  box-shadow: inset 0 -2px #c39a55;
+}
+
+#collection-dialog .collection-content,
+#collection-dialog .collection-reveal,
+#collection-dialog .collection-pack-info {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+#collection-dialog .collection-summary,
+#collection-dialog .collection-note,
+#collection-dialog .collection-status,
+#collection-dialog .collection-pack-info p,
+#collection-dialog .collection-detail p {
+  color: var(--collection-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+#collection-dialog .collection-note {
+  padding-top: 10px;
+  border-top: 1px solid #425549;
+}
+
+#collection-dialog .collection-summary {
+  color: #e2d5b3;
+  font-weight: 650;
+}
+
+#collection-dialog .collection-status {
+  color: #ead19b;
+}
+
+#collection-dialog :is(.collection-note,.collection-status):empty {
+  display: none;
+}
+
+#collection-dialog .collection-grid,
+#collection-dialog .collection-drops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+}
+
+#collection-dialog .collection-item,
+#collection-dialog .collection-drop {
+  --rarity-ink: #bfc8ad;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 4px 9px;
+  color: var(--collection-ink);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  background: linear-gradient(163deg, #294137, #192d27);
+  border: 1px solid #566352;
+  border-radius: 5px;
+}
+
+#collection-dialog .collection-grid > .collection-item {
+  gap: 4px;
+  padding: 8px 2px;
+  background: transparent;
+  border-color: transparent;
+}
+
+#collection-dialog .collection-grid .skin-back {
+  width: min(94px, 100%);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  margin: 0 auto 4px;
+}
+
+#collection-dialog .collection-grid .collection-item-name {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+#collection-dialog .collection-item[data-owned="false"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  background: #20372e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f0dbb0' stroke-width='1.5'%3E%3Cpath d='M5 7V5a3 3 0 0 1 6 0v2'/%3E%3Crect x='3.5' y='7' width='9' height='6.5' rx='1'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
+  border: 1px solid #92815d;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#collection-dialog [data-rarity="uncommon" i] { --rarity-ink: #a8d7a2; }
+#collection-dialog [data-rarity="rare" i] { --rarity-ink: #a2cde5; }
+#collection-dialog [data-rarity="epic" i] { --rarity-ink: #d8b4df; }
+#collection-dialog [data-rarity="legendary" i],
+#collection-dialog [data-rarity="mythic" i] { --rarity-ink: #f6cf7e; }
+
+#collection-dialog .collection-item[data-owned="false"] {
+  background: transparent;
+}
+
+#collection-dialog .collection-item[data-owned="false"] .skin-back {
+  opacity: .95;
+}
+
+#collection-dialog .collection-item[aria-pressed="true"] {
+  background: #304034;
+  border: 1px solid #a9946c;
+  box-shadow: none;
+}
+
+#collection-dialog .collection-item[data-equipped="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  color: #20332b;
+  font: 800 12px/1 system-ui, sans-serif;
+  background: #e5cd90;
+  border: 1px solid #34483a;
+  border-radius: 50%;
+}
+
+#collection-dialog .skin-back {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: min(62px, calc(100% - 4px));
+  height: auto;
+  aspect-ratio: 5 / 7;
+  margin: 0 auto 3px;
+}
+
+#collection-dialog .collection-item-name,
+#collection-dialog .collection-item-meta,
+#collection-dialog .collection-drop-copy {
+  display: block;
+  max-width: 100%;
+}
+
+#collection-dialog .collection-item-name {
+  color: #fff0cc;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.23;
+  text-wrap: balance;
+}
+
+#collection-dialog .collection-item-meta,
+#collection-dialog .collection-drop-copy {
+  color: var(--rarity-ink);
+  font-size: 13px;
+}
+
+#collection-dialog .collection-drop-copy {
+  color: #c4c9b5;
+}
+
+#collection-dialog .collection-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 13px;
+  padding: 12px;
+  overflow-wrap: normal;
+  background: #13261f;
+  border: 1px solid var(--collection-line);
+  border-radius: 4px;
+}
+
+#collection-dialog .collection-detail > :not(button) {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+#collection-dialog .collection-primary {
+  min-height: 43px;
+  max-width: 100%;
+  padding: 8px 14px;
+  color: #302819;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.3;
+  text-transform: none;
+  background: #e7c88c;
+  border: 1px solid #f0dba8;
+  border-bottom: 3px solid #ad854c;
+  border-radius: 4px;
+}
+
+#collection-dialog .collection-primary:disabled {
+  color: #c9c9b3;
+  background: #36473b;
+  border: 1px solid #6e795f;
+  box-shadow: none;
+  cursor: default;
+}
+
+#collection-dialog .collection-pack {
+  display: grid;
+  grid-template-columns: minmax(76px, .7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(10px, 3vw, 20px);
+  padding: clamp(9px, 2.7vw, 16px);
+  background: radial-gradient(ellipse at 22% 45%, #344b3d, #1b3028 73%);
+  border: 1px solid #757251;
+  border-radius: 5px;
+}
+
+#collection-dialog .collection-pack-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 185px;
+  object-fit: contain;
+}
+
+#collection-dialog .collection-pack-info {
+  align-content: center;
+  justify-items: start;
+  gap: 9px;
+  overflow-wrap: normal;
+}
+
+#collection-dialog .collection-reveal {
+  gap: 9px;
+  padding-top: 4px;
+}
+
+@media (hover: hover) {
+  #collection-dialog .collection-item:hover,
+  #collection-dialog .collection-secondary:hover,
+  #collection-dialog .collection-close:hover {
+    border-color: #c9b984;
+  }
+
+  #collection-dialog .collection-primary:enabled:hover {
+    background: #f2d69b;
+  }
+}
+
+@media (min-width: 470px) {
+  #collection-dialog .collection-drops .skin-back {
+    width: 75px;
+  }
+}
+
+@media (max-width: 374px) {
+  #collection-dialog {
+    width: calc(100% - 8px);
+  }
+
+  #collection-dialog .collection-panel {
+    padding-inline: 8px;
+  }
+
+  #collection-dialog .collection-grid {
+    gap: 6px 3px;
+  }
+
+  #collection-dialog .collection-grid > .collection-item {
+    padding-inline: 0;
+  }
+
+  #collection-dialog .collection-item-name {
+    font-size: 13px;
+    letter-spacing: -.015em;
+  }
+}
+
+#collection-dialog .collection-pack-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+#collection-dialog .collection-pack-option {
+  --pack-face: #293f32;
+  --pack-edge: #97835a;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 8px;
+  color: var(--collection-muted);
+  text-align: left;
+  text-transform: none;
+  background: #14251f;
+  border: 1px solid var(--collection-line);
+  border-radius: 4px;
+}
+
+#collection-dialog .collection-pack-option[data-pack-variant="alternate"] {
+  --pack-face: #3f333a;
+  --pack-edge: #bc9973;
+}
+
+#collection-dialog .collection-pack-option[aria-pressed="true"] {
+  color: #f8e8bd;
+  background: var(--pack-face);
+  border-color: var(--pack-edge);
+  box-shadow: inset 0 -2px var(--pack-edge);
+}
+
+#collection-dialog .collection-pack-thumb {
+  display: block;
+  width: 26px;
+  height: 33px;
+  object-fit: contain;
+}
+
+#collection-dialog .collection-pack-option-label {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: normal;
+}
+
+#collection-dialog .pack-total {
+  margin: 6px 0;
+  color: #ecdbab;
+  font: 600 13px/1.35 "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+#collection-dialog .collection-pack-price {
+  display: block;
+  margin-top: 2px;
+  color: #f4d79b;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#collection-dialog .collection-pack[data-pack-variant="alternate"] {
+  background: radial-gradient(ellipse at 22% 45%, #44363f, #292b27 78%);
+  border-color: #8b7156;
+}
+
+@media (hover: hover) {
+  #collection-dialog .collection-pack-option:hover {
+    border-color: #c6ab7e;
+  }
+}
+
+@media (max-height: 700px) {
+  #collection-dialog .collection-panel:has(.collection-pack-selector) {
+    gap: 10px;
+  }
+
+  #collection-dialog .collection-content:has(.collection-pack-selector) {
+    gap: 9px;
+  }
+
+  #collection-dialog .collection-pack-cover {
+    max-height: 130px;
+  }
+
+  #collection-dialog .collection-drops .skin-back {
+    width: min(49px, calc(100% - 4px));
+  }
+}
+
+/* Collection access sits on the opposite side of the portrait title from settings. */
+.portrait-header:has(> .header-collection-entry) {
+  position: relative;
+}
+
+.portrait-header > .header-collection-entry {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 0;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  color: #f6dfae;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.header-collection-entry .collection-entry-stack {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 18px;
+  height: 25px;
+  margin-left: 5px;
+  pointer-events: none;
+  background: #354b3a;
+  border: 1px solid #e3c894;
+  border-radius: 2px;
+  transform: rotate(7deg);
+  box-shadow: -2px -1px 0 #1e3329, -3px -1px 0 #ac9669, -5px -2px 0 #25392e, -6px -2px 0 #957f56;
+}
+
+.collection-entry-stack::before,
+.collection-entry-stack::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.collection-entry-stack::before {
+  inset: 2px;
+  border: 1px solid #a28f62;
+  background: repeating-linear-gradient(45deg, transparent 0 3px, #486044 3px 4px);
+}
+
+.collection-entry-stack::after {
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: #e8d1a2;
+  border: 1px solid #d2b075;
+  outline: 1px solid #334634;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.header-collection-entry .collection-entry-stack > .skin-back {
+  display: none;
+}
+
+.setup-collection-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.setup-collection-actions > #start-match {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.setup-collection-actions > .setup-collection-entry {
+  flex: 0 0 auto;
+  min-height: 42px;
+  margin: 0;
+  padding: 6px clamp(8px, 2.4vw, 14px);
+  color: #f4dfad;
+  font: inherit;
+  font-size: clamp(12px, 3vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  background: #243d32;
+  border: 1px solid #a38d62;
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.header-collection-entry:focus-visible,
+.setup-collection-entry:focus-visible {
+  outline: 2px solid #ffdf90;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .portrait-header > .header-collection-entry:hover {
+    background: #31483c;
+    border-color: #ad9669;
+  }
+
+  .setup-collection-actions > .setup-collection-entry:hover {
+    background: #334e3f;
+  }
+}
+
+/* Each inventory page contains six individual prints. Keep their art and serials together. */
+#collection-dialog .collection-grid:has([data-instance-id]) {
+  align-items: stretch;
+  row-gap: 6px;
+  padding: 3px 0;
+}
+
+#collection-dialog .collection-item[data-instance-id] {
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+#collection-dialog .collection-item[data-instance-id][aria-pressed="true"] {
+  color: #fff0cb;
+  background: linear-gradient(155deg, #354a3d, #253a30 75%);
+  border-color: #b59c69;
+}
+
+#collection-dialog .collection-item[data-instance-id] :is(.skin-back, .collection-card-face),
+#collection-dialog .collection-drop[data-instance-id] :is(.skin-back, .collection-card-face) {
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+
+#collection-dialog :is(.collection-item, .collection-drop):has(> .collection-card-face) {
+  min-width: 0;
+  padding-inline: 2px;
+  overflow: visible;
+}
+
+#collection-dialog .collection-card-face + .collection-item-name {
+  margin: 0;
+  color: #fff1d2;
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#collection-dialog [data-instance-id] .collection-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px .42em;
+  max-width: 100%;
+  margin-top: auto;
+  font-size: 13px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+
+#collection-dialog .collection-instance-serial {
+  color: #c6cfb9;
+  font-size: .94em;
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+
+#collection-dialog .collection-instance-rarity {
+  color: var(--rarity-ink, #cad2bc);
+}
+
+#collection-dialog .collection-instance-theme {
+  flex: 0 0 100%;
+  color: #e3d6b8;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+#collection-dialog [data-instance-id]:has(.collection-card-face) .collection-item-meta {
+  margin-top: 0;
+  padding-inline: 1px;
+}
+
+#collection-dialog .collection-drop[data-instance-id]:has(.collection-card-face) .collection-drop-copy {
+  margin-top: auto;
+}
+
+#collection-dialog .collection-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px clamp(6px, 2vw, 12px);
+  padding-top: 8px;
+  border-top: 1px solid #4b5d4e;
+}
+
+#collection-dialog .collection-page-button {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 5px clamp(7px, 2vw, 12px);
+  color: #f2ddb0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-transform: none;
+  background: #20382d;
+  border: 1px solid #817456;
+  border-radius: 4px;
+}
+
+#collection-dialog .collection-page-button:disabled {
+  color: #afb9aa;
+  background: transparent;
+  border-color: #46564b;
+  cursor: default;
+}
+
+#collection-dialog .collection-page-label {
+  color: #d7d9be;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#collection-dialog .collection-drop[data-instance-id] {
+  align-self: stretch;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 3px 6px;
+  color: var(--collection-ink);
+  background: linear-gradient(160deg, #2b4034, #1a2d25);
+  border: 1px solid #60715b;
+  border-top: 2px solid var(--rarity-ink);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#collection-dialog .collection-drop[data-instance-id] .skin-back {
+  width: min(80px, 100%);
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+
+#collection-dialog .collection-drop[data-instance-id] .collection-drop-copy {
+  display: block;
+  align-self: stretch;
+  margin-top: 3px;
+  padding-top: 5px;
+  color: #f2d9a0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  border-top: 1px solid #56614c;
+}
+
+#collection-dialog .collection-drop[data-instance-id]:focus-visible,
+#collection-dialog .collection-item[data-instance-id]:focus-visible,
+#collection-dialog .collection-page-button:focus-visible {
+  z-index: 1;
+  outline: 2px solid #ffe09a;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  #collection-dialog .collection-drop[data-instance-id]:hover,
+  #collection-dialog .collection-page-button:enabled:hover {
+    background-color: #314738;
+    border-color: #c5ae79;
+  }
+
+  #collection-dialog .collection-drop[data-instance-id]:hover .collection-drop-copy {
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+}
+
+@media (max-height: 660px) {
+  #collection-dialog .collection-drop[data-instance-id] .skin-back {
+    width: min(62px, 100%);
+  }
+}
+
+@media (max-width: 374px) {
+  #collection-dialog .collection-drops:has([data-instance-id]) {
+    gap: 4px;
+  }
+
+  #collection-dialog .collection-drop[data-instance-id] {
+    padding-inline: 2px;
+  }
+
+  #collection-dialog .collection-page-button {
+    font-size: 13px;
+  }
+}
+#collection-dialog .wallet-collection-bar, #collection-dialog .wallet-collection-import {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px;
+}
+#collection-dialog .wallet-collection-label { color:#e6d9b9; font-weight:650; overflow-wrap:anywhere; }
+#collection-dialog .wallet-collection-connect, #collection-dialog .wallet-collection-import button {
+  width:auto; min-height:36px; padding:6px 11px; flex-shrink:0;
+}
+#collection-dialog .wallet-collection-import { color:#e7c581; font-size:12px; }

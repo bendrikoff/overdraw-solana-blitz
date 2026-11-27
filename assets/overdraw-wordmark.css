@@ -1,0 +1,52 @@
+/* The letter outlines and print texture are part of the Overdraw wordmark. */
+.portrait-game .portrait-header .logo,
+#setup-dialog #home-title {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  flex: 0 1 62%;
+  inline-size: 62%;
+  max-inline-size: 290px;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 0;
+  aspect-ratio: 337 / 62;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  --overdraw-wordmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 337 62'%3E%3Cdefs%3E%3Cpath id='O' d='M7 0H27V2H31V5H34V35H31V39H27V41H7V39H3V36H0V6H3V3H7ZM12 9V32H22V9Z'/%3E%3Cpath id='V' d='M0 0H11V8H13V17H15V25H17V30H19V24H21V16H23V7H25V0H36V8H34V16H32V24H29V32H26V37H23V41H12V37H9V30H7V23H5V16H2V7H0Z'/%3E%3Cpath id='E' d='M0 0H28V9H11V15H25V24H11V32H29V41H0Z'/%3E%3Cpath id='R' d='M0 0H25V2H29V5H32V19H29V22H26V24H28V27H30V32H33V37H35V41H22V38H20V33H17V28H14V25H11V41H0ZM11 9V17H21V9Z'/%3E%3Cpath id='D' d='M0 0H23V2H27V5H30V8H33V33H30V36H27V39H23V41H0ZM11 9V32H18V30H22V11H18V9Z'/%3E%3Cpath id='A' d='M10 0H25V4H28V12H30V19H32V27H35V35H37V41H25V33H11V41H0V34H2V27H4V19H6V12H8V4H10ZM15 13V20H13V25H22V20H20V13H19V10H16V13Z'/%3E%3Cpath id='W' d='M0 0H10V14H12V25H14V20H16V13H18V5H26V13H28V20H30V25H32V13H34V0H44V11H42V22H40V32H37V38H35V41H27V37H25V31H23V25H21V31H19V37H17V41H9V37H7V31H5V22H3V12H0Z'/%3E%3Cg id='word' fill-rule='evenodd'%3E%3Cuse href='%23O' x='0' y='1'/%3E%3Cuse href='%23V' x='36' y='0'/%3E%3Cuse href='%23E' x='73' y='0'/%3E%3Cuse href='%23R' x='104' y='-1'/%3E%3Cuse href='%23D' x='141' y='-1'/%3E%3Cuse href='%23R' x='177' y='-1'/%3E%3Cuse href='%23A' x='212' y='0'/%3E%3Cuse href='%23W' x='249' y='1'/%3E%3C/g%3E%3ClinearGradient id='paper' gradientUnits='userSpaceOnUse' x1='0' x2='0' y1='0' y2='42'%3E%3Cstop stop-color='%23fff5cf'/%3E%3Cstop offset='.38' stop-color='%23ffedc0'/%3E%3Cstop offset='.67' stop-color='%23f8dcaa'/%3E%3Cstop offset='.83' stop-color='%23f2cc95'/%3E%3Cstop offset='1' stop-color='%23eeaf7a'/%3E%3C/linearGradient%3E%3Cpattern id='print' width='13' height='11' patternUnits='userSpaceOnUse'%3E%3Cpath fill='%23a16649' opacity='.28' d='M1 3h1v1H1zM7 8h1v1H7zM10 1h2v1h-2z'/%3E%3Cpath fill='%23fffbe3' opacity='.42' d='M4 6h2v1H4zM11 8h1v1h-1z'/%3E%3C/pattern%3E%3C/defs%3E%3Cg transform='translate(24 4) skewX(-4)' stroke-linejoin='round'%3E%3Cuse href='%23word' x='1.8' y='8.8' fill='%2359212c' stroke='%231d1820' stroke-width='3.2'/%3E%3Cuse href='%23word' x='1.4' y='7.7' fill='%2380313a' stroke='%236f2833' stroke-width='1.4'/%3E%3Cuse href='%23word' x='1.1' y='5.4' fill='%23b44949' stroke='%23a34143' stroke-width='1.4'/%3E%3Cuse href='%23word' x='.6' y='3.2' fill='%23de6d56' stroke='%23df775d' stroke-width='1.3'/%3E%3Cuse href='%23word' y='1.2' fill='%23f3a171' stroke='%23f0a06f' stroke-width='.9'/%3E%3Cuse href='%23word' fill='url(%23paper)'/%3E%3Cuse href='%23word' fill='url(%23print)'/%3E%3C/g%3E%3Cg fill='%23a84542'%3E%3Cpath d='m8 25 5 5-5 5-5-5zM327 25l5 5-5 5-5-5z'/%3E%3C/g%3E%3Cg fill='%23e78565'%3E%3Cpath d='m8 25 4 4-4 2-3-2zM327 25l4 4-4 2-3-2z'/%3E%3C/g%3E%3C/svg%3E");
+  background: var(--overdraw-wordmark) center / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  text-shadow: none;
+  transform: none;
+}
+
+.portrait-game .portrait-header .logo span,
+#setup-dialog #home-title span {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.portrait-game .portrait-header .logo::before,
+.portrait-game .portrait-header .logo::after {
+  content: none;
+}
+
+@media (forced-colors: active) {
+  .portrait-game .portrait-header .logo,
+  #setup-dialog #home-title {
+    background: none;
+    color: CanvasText;
+    font: bold 24px/1 system-ui, sans-serif;
+    text-align: center;
+  }
+
+  .portrait-game .portrait-header .logo span,
+  #setup-dialog #home-title span {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}

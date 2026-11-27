@@ -1,0 +1,22 @@
+{
+  "name": "overdraw-devnet-nft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "metadata": "node metadata.mjs",
+    "mint-instance": "node cli.mjs mint-instance",
+    "verify-instance": "node cli.mjs verify-instance",
+    "create-collection": "node cli.mjs create-collection",
+    "mint-skin": "node cli.mjs mint-skin",
+    "list-skins": "node cli.mjs list-skins"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@metaplex-foundation/mpl-core": "1.10.0",
+    "@metaplex-foundation/umi": "1.4.1",
+    "@metaplex-foundation/umi-bundle-defaults": "1.4.1",
+    "@solana/web3.js": "1.98.4"
+  }
+}

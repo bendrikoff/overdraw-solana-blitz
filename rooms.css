@@ -1,0 +1,40 @@
+#setup-dialog .room-switch {
+  display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:3px; margin:12px 0;
+  border:1px solid #557366; border-radius:7px; background:#091e1a;
+}
+#setup-dialog .room-switch button, #setup-dialog #refresh-rooms, #setup-dialog .room-entry {
+  cursor:pointer; color:#dfe9db; background:transparent; border:0; border-radius:4px;
+  font:650 14px/1.25 system-ui,sans-serif;
+}
+#setup-dialog .room-switch button { padding:9px 4px; }
+#setup-dialog .room-switch button[aria-pressed=true] { background:#edd08b; color:#1b2e25; box-shadow:inset 0 -2px #b59a59; }
+#setup-dialog .room-list-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; }
+#setup-dialog .room-list-heading label { color:#f5dfaa; font:650 14px/1.3 system-ui,sans-serif; }
+#setup-dialog #refresh-rooms { padding:6px 4px; color:#e5d29c; text-decoration:underline; text-underline-offset:3px; }
+#setup-dialog #room-code-input { width:100%; box-sizing:border-box; min-height:38px; padding:6px 10px; border:1px solid #698374; border-radius:5px; background:#0d211d; color:#f3e8c8; font:600 16px/1.3 system-ui,sans-serif; text-transform:uppercase; }
+#room-code-input::placeholder { text-transform:none; font-weight:400; color:#b6c6ba; }
+#room-list { display:grid; gap:4px; max-height:152px; overflow-y:auto; margin-top:6px; }
+#setup-dialog .room-entry { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; padding:5px 9px; border:1px solid #597565; background:#203e33; text-align:left; }
+#setup-dialog .room-entry[aria-pressed=true] { border-color:#edcd81; background:#304b3a; box-shadow:inset 3px 0 #edcd81; }
+.room-entry img { width:32px; height:32px; image-rendering:pixelated; border-radius:4px; }
+.room-entry strong, #blitz-round-notice .room-invite strong { font:700 16px/1.2 ui-monospace,monospace; letter-spacing:.12em; color:#ffe3a1; }
+.room-entry span { color:#efe5bd; font-variant-numeric:tabular-nums; }
+#setup-dialog #room-list-status { color:#c9d8c9; margin:6px 0; font:13px/1.35 system-ui,sans-serif; }
+#setup-dialog #room-list-status:empty { display:none; }
+#blitz-round-notice .room-invite { margin:0 auto 14px; padding:10px; border:1px solid #687e63; border-radius:6px; background:#102c24; display:grid; justify-items:center; gap:7px; }
+#blitz-round-notice .room-invite strong { font-size:24px; user-select:all; }
+#blitz-round-notice .room-invite span { color:#bed1be; font:600 12px/1.3 system-ui,sans-serif; }
+#blitz-round-notice .room-invite input { width:100%; min-width:0; box-sizing:border-box; }
+#blitz-round-notice.is-searching .room-invite button { min-height:36px; color:#203127; background:#ebce8e; }
+#setup-dialog [hidden], #blitz-round-notice .room-invite[hidden] { display:none; }
+@media (max-height:780px) {
+  #setup-dialog { padding-block:14px; }
+  #setup-dialog .setup-cover { min-height:52px; padding-block:3px; margin-bottom:8px; }
+  #setup-dialog .setup-cover .setup-portrait { width:44px; height:44px; }
+  #setup-dialog .setup-bank { padding-block:6px; margin-bottom:8px; }
+  #setup-dialog .room-switch { margin:8px 0; }
+  #setup-dialog .setup-note { margin:7px 0 10px; }
+  #setup-dialog #ability-description { margin:5px 0 8px; min-height:0; }
+  #setup-dialog .setup-collection-actions { margin-top:8px; }
+  #setup-dialog .setup-collection-actions > #start-match { margin-top:0; }
+}

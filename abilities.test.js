@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {canUse,useAbility,chooseAbility} from './abilities.js';
+const card=rank=>({rank,suit:'♠'});
+function state(){return {turn:'player',done:false,roundValue:1,player:{hand:[card('K')],table:[card('K'),card('8')],abilities:['eye','stake','rewind','seal'],usedAbility:false,stopped:false},bot:{hand:[card('9')],table:[card('K')],abilities:['eye','stake'],usedAbility:false,stopped:false}};}
+test('eye reveals without handing over the turn and allows only one ability',()=>{const g=state();assert.ok(useAbility(g,'player','eye'));assert.equal(g.player.reveal,true);assert.equal(g.turn,'player');assert.equal(g.player.abilities.includes('eye'),false);assert.equal(canUse(g,'player','stake'),false);});
+test('high stake doubles reward once',()=>{const g=state();assert.ok(useAbility(g,'player','stake'));assert.equal(g.roundValue,2);g.turn='bot';assert.equal(canUse(g,'bot','stake'),false);});
+test('rewind removes only your last card',()=>{const g=state();useAbility(g,'player','rewind');assert.equal(g.player.table.length,1);assert.equal(g.bot.table.length,1);});
+test('seal affects opposing player and cannot activate outside your turn',()=>{const g=state();assert.equal(useAbility(g,'bot','eye'),false);assert.ok(useAbility(g,'player','seal'));assert.equal(g.bot.sealed,true);g.player.usedAbility=false;g.player.stopped=true;assert.equal(canUse(g,'player','eye'),false);});
+test('bot uses stake only when in strong position',()=>{const g=state();g.turn='bot';g.bot.table=[card('K'),card('Q')];assert.equal(chooseAbility(g,'bot'),'stake');});

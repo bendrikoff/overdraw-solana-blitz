@@ -1,0 +1,460 @@
+/* Cabinet, illustrated court card and the three keys on its front panel. */
+:root {
+  --arcade-type: Pixel, ui-monospace, monospace;
+  --case-edge: #887456;
+  --case-dark: #09191e;
+  --club-wall: radial-gradient(ellipse at 50% 50%, #27434145, transparent 68%),
+    repeating-conic-gradient(#172b2e 0 25%, #132629 0 50%) 0 0 / 6px 6px;
+}
+
+/* A separate layer lets the lights drift behind the native dialog. */
+.menu-atmosphere { display: none; }
+body:has(#setup-dialog[open][data-page="home"]) .menu-atmosphere {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 34%, #07141c80), var(--club-wall);
+}
+body.portrait-game #setup-dialog[data-page="home"]::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.menu-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background:
+    radial-gradient(ellipse 38% 51% at 12% 27%, #3caa9066, transparent 78%),
+    radial-gradient(ellipse 30% 42% at 75% 9%, #c3965542, transparent 82%),
+    radial-gradient(ellipse 37% 54% at 86% 88%, #a25b7959, transparent 80%);
+}
+.menu-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background:
+    radial-gradient(circle, #d9c4976b 0 1px, transparent 1.4px) 12px 27px / 139px 117px,
+    radial-gradient(circle, #8ec6b547 0 1px, transparent 1.4px) 39px 11px / 103px 149px;
+}
+.menu-atmosphere i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid currentColor;
+  color: #d8af7a;
+  opacity: .56;
+  transform: rotate(45deg);
+}
+.menu-atmosphere i:nth-child(1) { left: 8%; top: 19%; --drift: -4s; }
+.menu-atmosphere i:nth-child(2) { left: 37%; top: 9%; --drift: -1s; color: #8bc2ac; width: 5px; height: 5px; }
+.menu-atmosphere i:nth-child(3) { right: 13%; top: 26%; --drift: -7s; }
+.menu-atmosphere i:nth-child(4) { left: 6%; bottom: 22%; --drift: -3s; color: #90cbbb; }
+.menu-atmosphere i:nth-child(5) { left: 43%; bottom: 10%; --drift: -6s; width: 6px; height: 6px; }
+.menu-atmosphere i:nth-child(6) { right: 8%; bottom: 15%; --drift: -2s; color: #d19c97; }
+
+#setup-dialog.salon-lobby {
+  width: min(944px, calc(100% - 40px));
+  border: 2px solid var(--case-edge);
+  border-radius: 4px;
+  background: #152c2e;
+  box-shadow: 0 0 0 3px #101a20, 0 6px 0 2px #403933, 0 10px 0 2px #09161a, 0 22px 48px #07131799;
+}
+#setup-dialog[data-page="create"], #setup-dialog[data-page="join"] { width: min(790px, calc(100% - 36px)); }
+.club-mast {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px clamp(16px, 3.6vw, 40px);
+  border-bottom: 2px solid #75664d;
+  background: #142329;
+  box-shadow: inset 0 2px #c4b18b2b;
+}
+.club-mast::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 3px;
+  background: repeating-linear-gradient(to right, #a18c62 0 3px, transparent 3px 9px);
+  opacity: .52;
+}
+.club-brand, .club-network { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.club-brand { font: 400 10px/1.5 var(--arcade-type); color: #efce90; text-transform: uppercase; }
+.club-brand i { color: #ec936c; font: normal 18px/1 Georgia, serif; }
+.club-network { order: 2; color: #d1dfcb; font: 650 12px/1.2 var(--club-sans); }
+.club-network i { width: 7px; height: 7px; background: #a0e4b9; box-shadow: 0 0 0 2px #396454; }
+.club-home {
+  --menu-foil: linear-gradient(110deg, transparent 33%, #87e5d027 41%, #ffe5a591 47%, #fff9dfcf 49%,
+    #e8fbef60 50%, transparent 53% 55%, #fbbcae52 56%, transparent 61%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: "poster intro" auto "poster actions" auto / minmax(0, .87fr) minmax(0, 1.13fr);
+  align-items: center;
+  gap: 0 clamp(24px, 4.4vw, 55px);
+  padding: clamp(30px, 4.4vw, 54px) clamp(24px, 4.2vw, 50px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 18% 47%, #2b5148 0, transparent 62%),
+    linear-gradient(115deg, #193b36, #172c2c 58%, #1c292d);
+}
+.club-home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -13%;
+  background:
+    radial-gradient(ellipse 36% 77% at 24% 61%, #74c5a547, transparent 79%),
+    linear-gradient(112deg, transparent 28%, #a4e6d015 39%, transparent 47% 64%, #eead7914 73%, transparent 81%);
+  pointer-events: none;
+}
+.club-home::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(#c7bb884a 1px, transparent 1px) 2px 2px / 12px 12px;
+  mask-image: linear-gradient(110deg, #0009 0, transparent 62%);
+  pointer-events: none;
+}
+.club-stage {
+  grid-area: poster;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 0;
+}
+.poster-stack { position: relative; width: 72%; max-width: 246px; aspect-ratio: 4 / 5; }
+.poster-back, .dealer-print { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; }
+.poster-back {
+  border: 2px solid #ba9868;
+  background: #703542 url("assets/collection/classic-back-small.webp") center / 100% 100% no-repeat;
+  box-shadow: 0 0 0 2px #162327, 0 4px #0c1e21;
+  transform-origin: 50% 82%;
+  transform: translate(var(--fan-x), var(--fan-y)) rotate(var(--fan-angle));
+}
+.poster-back-left {
+  --fan-x: -10%; --fan-y: 2%; --fan-angle: -12deg; --sway: -4deg; --reach: -2.5%;
+  --fan-delay: 150ms; --fan-cycle: 5.4s; --foil-delay: 350ms;
+}
+.poster-back-right {
+  --fan-x: 11%; --fan-y: 1%; --fan-angle: 11deg; --sway: 3.5deg; --reach: 2.5%;
+  --fan-delay: 230ms; --fan-cycle: 6.2s; --foil-delay: 1.05s;
+}
+.dealer-print {
+  padding: 3px;
+  border: 3px solid #ffdea1;
+  background: #816042;
+  box-shadow: inset 0 0 0 1px #462e35, 0 0 0 2px #32282a, 0 5px #926442, 0 8px #101e22;
+}
+.dealer-print img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.poster-back::after, .dealer-print::after, .wordmark-foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--menu-foil);
+}
+.stage-sparks { position: absolute; inset: 0; pointer-events: none; }
+.stage-sparks i {
+  position: absolute;
+  width: 15px;
+  aspect-ratio: 1;
+  background: #f0c477;
+  clip-path: polygon(40% 0, 60% 0, 60% 32%, 72% 32%, 72% 40%, 100% 40%, 100% 60%, 68% 60%, 68% 72%, 60% 72%, 60% 100%, 40% 100%, 40% 68%, 28% 68%, 28% 60%, 0 60%, 0 40%, 32% 40%, 32% 28%, 40% 28%);
+}
+.stage-sparks i:first-child { top: 9%; left: 10%; }
+.stage-sparks i:nth-child(2) { top: 20%; right: 2%; width: 10px; background: #9ecab7; }
+.stage-sparks i:last-child { bottom: 6%; left: 12%; width: 9px; background: #ed9c88; }
+.home-intro { grid-area: intro; align-self: end; min-width: 0; }
+#setup-dialog #home-title { inline-size: min(100%, 423px); max-inline-size: none; margin: 0; }
+.wordmark-foil { display: none; }
+.home-intro p { margin: 10px 0 0; font: 500 clamp(14px, 1.35vw, 17px)/1.42 var(--club-sans); color: #d5ded0; text-shadow: none; }
+.club-doors { grid-area: actions; align-self: start; position: static; display: grid; gap: 13px; margin: 23px 0 0; padding: 0; }
+#setup-dialog .club-doors button {
+  --face: #edbb72; --lip: #ad7044; --rim: #ffe4a0; --tile: #693d31; --ink: #2d2323; --sub: #4b392e;
+  position: relative;
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 73px;
+  margin: 0;
+  padding: 11px 16px;
+  border: 2px solid var(--rim);
+  border-radius: 3px;
+  color: var(--ink);
+  background: linear-gradient(to bottom, #ffffff13 0 46%, transparent 46%), var(--face);
+  box-shadow: inset 0 -2px #0002, 0 3px var(--lip), 0 5px var(--lip), 0 7px #0a191d;
+  text-align: left;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#setup-dialog .club-doors #mode-join {
+  --face: #255350; --lip: #143936; --rim: #6aab91; --tile: #a94641; --ink: #f7f3d8; --sub: #d2e5d4;
+}
+#setup-dialog .club-doors [data-open-collection] {
+  --face: #523946; --lip: #352633; --rim: #aa7885; --tile: #324744; --ink: #ffebcc; --sub: #f0d6d5;
+}
+.club-doors b, .club-doors small { display: block; }
+.club-doors b { font: 400 clamp(11px, 1vw, 14px)/1.55 var(--arcade-type); letter-spacing: -.045em; }
+.club-doors small { margin-top: 3px; color: var(--sub); font: 550 13px/1.3 var(--club-sans); }
+.club-doors i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 39px;
+  color: var(--tile);
+  border: 2px solid #493b38;
+  border-radius: 2px;
+  background: linear-gradient(currentColor 0 0) 2px 2px / 3px 3px,
+    linear-gradient(currentColor 0 0) right 2px bottom 2px / 3px 3px, #f5dfa9;
+  background-repeat: no-repeat;
+  box-shadow: 2px 2px #b18f68, 3px 3px #3d3335;
+}
+.club-doors i::before, .club-doors em::before { content: ""; display: block; background: currentColor; }
+.club-doors i::before { width: 17px; height: 18px; clip-path: var(--pip); }
+#mode-create i { --pip: polygon(40% 0,60% 0,60% 12%,72% 12%,72% 23%,84% 23%,84% 36%,100% 36%,100% 62%,88% 62%,88% 73%,64% 73%,64% 62%,58% 62%,58% 82%,71% 82%,71% 100%,29% 100%,29% 82%,42% 82%,42% 62%,36% 62%,36% 73%,12% 73%,12% 62%,0 62%,0 36%,16% 36%,16% 23%,28% 23%,28% 12%,40% 12%); }
+#mode-join i { --pip: polygon(43% 0,57% 0,57% 12%,70% 12%,70% 25%,83% 25%,83% 37%,100% 37%,100% 63%,83% 63%,83% 75%,70% 75%,70% 88%,57% 88%,57% 100%,43% 100%,43% 88%,30% 88%,30% 75%,17% 75%,17% 63%,0 63%,0 37%,17% 37%,17% 25%,30% 25%,30% 12%,43% 12%); }
+.club-doors [data-open-collection] i { --pip: polygon(36% 0,64% 0,64% 10%,72% 10%,72% 31%,64% 31%,64% 39%,76% 39%,76% 33%,91% 33%,91% 42%,100% 42%,100% 64%,91% 64%,91% 72%,68% 72%,68% 63%,56% 63%,56% 82%,68% 82%,68% 100%,32% 100%,32% 82%,44% 82%,44% 63%,32% 63%,32% 72%,9% 72%,9% 64%,0 64%,0 42%,9% 42%,9% 33%,24% 33%,24% 39%,36% 39%,36% 31%,28% 31%,28% 10%,36% 10%); }
+.club-doors em { display: grid; justify-content: end; color: var(--ink); }
+.club-doors em::before { width: 10px; height: 16px; clip-path: polygon(0 0,40% 0,40% 17%,65% 17%,65% 33%,100% 33%,100% 67%,65% 67%,65% 83%,40% 83%,40% 100%,0 100%,0 78%,25% 78%,25% 62%,55% 62%,55% 38%,25% 38%,25% 22%,0 22%); }
+#setup-dialog .club-doors button:focus-visible { outline: 2px dashed #ffecb0; outline-offset: 3px; }
+#setup-dialog .club-doors button:active { transform: translateY(3px); box-shadow: inset 0 -1px #0002, 0 2px var(--lip), 0 4px #0a191d; }
+
+.portrait-game .portrait-shell header.portrait-header .logo {
+  position: static;
+  grid-column: 2;
+  justify-self: center;
+  inline-size: clamp(144px, 47vw, 228px);
+  max-inline-size: 100%;
+  block-size: auto;
+  margin: 0;
+}
+
+@media (max-width: 660px) {
+  #setup-dialog.salon-lobby { width: min(500px, calc(100% - 18px)); max-height: calc(100dvh - 22px); }
+  .club-mast { gap: 10px; padding: 12px 15px; }
+  .club-brand { gap: 6px; font-size: 9px; }
+  .club-network { gap: 6px; font-size: 11px; }
+  .club-home {
+    grid-template: "poster intro" auto "actions actions" auto / minmax(0, .73fr) minmax(0, 1.27fr);
+    gap: 0 10px;
+    padding: 24px 16px 22px;
+  }
+  .club-stage { min-height: clamp(110px, 33vw, 163px); }
+  .poster-stack { width: 72%; max-width: 117px; }
+  .dealer-print { padding: 1px; border-width: 2px; }
+  .stage-sparks i:first-child { top: 0; left: 1%; width: 9px; }
+  .stage-sparks i:nth-child(2) { top: 8%; right: 2%; width: 6px; }
+  .stage-sparks i:last-child { bottom: 2%; left: 3%; width: 6px; }
+  .home-intro { align-self: center; }
+  .home-intro p { margin-top: 8px; font-size: clamp(12px, 3vw, 15px); }
+  .club-doors { margin-top: 21px; gap: 12px; }
+  #setup-dialog .club-doors button { min-height: 66px; padding: 9px 12px; gap: 10px; grid-template-columns: 32px minmax(0, 1fr) 10px; }
+  .club-doors i { width: 29px; height: 35px; }
+  .club-doors b { font-size: clamp(10px, 2.8vw, 13px); }
+  .club-doors small { font-size: 12px; }
+}
+@media (max-height: 540px) and (min-width: 661px) {
+  .club-home { padding-block: 18px 23px; }
+  .club-mast { padding-block: 10px; }
+  .poster-stack { max-width: 185px; }
+  #setup-dialog #home-title { inline-size: min(100%, 305px); }
+  .club-doors { margin-top: 12px; gap: 9px; }
+  #setup-dialog .club-doors button { min-height: 53px; padding-block: 6px; }
+}
+
+/* Raised keys share the same bevel in the rooms, the binder and the duel. */
+body :is(
+  #setup-dialog #room-panel button,
+  #blitz-round-notice > button, #blitz-round-notice .room-invite button,
+  #settings-dialog .settings-actions button, #rules-dialog .close-rules,
+  #avatar-form > button, #escrow-recover, #leaderboard-dialog .leaderboard-sort button,
+  #collection-dialog :is(.collection-primary, .collection-secondary, .collection-tab, .pack-proof-check, .pack-reveal-skip),
+  #collection-preview-dialog :is(.collection-preview-close, .collection-preview-equip, .pack-proof-check, .collection-preview-sides button),
+  .portrait-shell .hand-area .actions button.action, #result #next
+) {
+  border: 1px solid var(--control-edge, #769286);
+  border-radius: 3px;
+  color: var(--control-text, #f5eace);
+  background: linear-gradient(to bottom, #ffffff0c 0 45%, transparent 45%), var(--control-fill, #29483f);
+  box-shadow: inset 0 2px #fff8d11c, inset 0 -2px #071d1a42, 0 2px var(--control-shadow, #18352f), 0 4px #0c1c20;
+  text-shadow: none;
+  touch-action: manipulation;
+}
+:where(#start-match, #play, #next, #connect-balance, .close-rules, .avatar-apply, .collection-primary, .collection-preview-equip,
+  #escrow-recover, #blitz-round-notice > button:first-of-type, #blitz-round-notice .room-invite button) {
+  --control-fill: #ebba77; --control-text: #302321; --control-edge: #ffe1a2; --control-shadow: #a37046;
+}
+:where(#swap) { --control-fill: #295a54; --control-edge: #80bba5; }
+:where(#stand, #restart, #blitz-round-notice > button:last-of-type) { --control-fill: #5c3d49; --control-edge: #ad8591; --control-shadow: #412d35; }
+:where(button[aria-pressed="true"], button[aria-selected="true"], button.chosen) {
+  --control-fill: #cda76f; --control-text: #2a251f; --control-edge: #f6dd9b; --control-shadow: #8e704a;
+}
+button:disabled {
+  --control-fill: #31423e; --control-text: #b3bfb6; --control-edge: #5b6d64; --control-shadow: #263831;
+}
+#setup-dialog :is(#room-back, .room-extras button, #refresh-rooms) { min-height: 36px; padding: 7px 11px; }
+#setup-dialog .room-profile .setup-portrait { border-radius: 2px; }
+#setup-dialog .room-options { grid-template-columns: minmax(0, 1fr); }
+#setup-dialog .setup-bank { gap: 8px; white-space: normal; }
+#setup-dialog .setup-bank > div { min-width: 0; }
+#setup-dialog #setup-wallet { overflow-wrap: anywhere; }
+#setup-dialog .bet-controls { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.portrait-game #setup-dialog #ability-choices .ability-choice b { font: 650 13px/1.25 var(--club-sans); }
+#setup-dialog .ability-choice.chosen { --control-edge: var(--ability-color); }
+#setup-dialog .bet-presets, .room-extras, #collection-dialog .collection-tabs { row-gap: 7px; }
+#collection-dialog .collection-tabs { padding-bottom: 6px; }
+.portrait-game .portrait-shell .hand-area .actions :is(#play, #swap, #stand) { font: 400 clamp(10px, 2.3cqi, 13px)/1.5 var(--arcade-type); }
+.portrait-game .portrait-shell .hand-area .actions #swap small { color: inherit; }
+.portrait-game .table .hand-owner { font: 400 clamp(11px, 1.4vw, 17px)/1.45 var(--arcade-type); letter-spacing: -.04em; }
+#setup-dialog #setup-title, body #blitz-round-notice h2, body #blitz-round-notice.is-searching h2,
+body :is(#settings-dialog, #rules-dialog, #avatar-picker, #escrow-dialog, #leaderboard-dialog, #collection-dialog, #collection-preview-dialog) h2,
+body #collection-dialog .collection-heading h2, body #result #result-title {
+  color: #f8e1ac;
+  font: 400 clamp(16px, 2.9vw, 24px)/1.45 var(--arcade-type);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px #58453a;
+}
+body #collection-dialog .collection-pack-name, body #collection-dialog .pack-reveal-heading h3 {
+  font: 400 clamp(12px, 2.6vw, 16px)/1.45 var(--arcade-type);
+  color: #f4d8a4;
+}
+body :is(#settings-dialog, #rules-dialog, #avatar-picker, #escrow-dialog, #leaderboard-dialog, #collection-dialog, #collection-preview-dialog),
+body #blitz-round-notice, body #blitz-round-notice.is-searching, body #result.result {
+  border: 2px solid var(--case-edge);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-atmosphere::before { animation: arcade-light-drift 14s ease-in-out -3s infinite alternate; }
+  .menu-atmosphere::after { animation: arcade-dust-drift 13s ease-in-out -7s infinite alternate; }
+  .menu-atmosphere i { animation: arcade-diamond-drift 9s ease-in-out var(--drift) infinite; }
+  #home-panel:not([hidden])::before { animation: arcade-light-drift 9s ease-in-out -4s infinite alternate-reverse; }
+  #home-panel:not([hidden]) .poster-stack { animation: arcade-deal-in 470ms steps(11, end) backwards; }
+  #home-panel:not([hidden]) .poster-back {
+    animation: arcade-fan-open 620ms steps(12, end) var(--fan-delay) backwards,
+      arcade-fan-sway var(--fan-cycle) ease-in-out calc(620ms + var(--fan-delay)) infinite;
+    transition: transform 220ms steps(6, end);
+  }
+  #home-panel:not([hidden]) .dealer-print { animation: arcade-card-idle 4.8s ease-in-out 470ms infinite; }
+  #home-panel:not([hidden]) :is(.poster-back, .dealer-print, .wordmark-foil)::after {
+    animation: arcade-foil 5.4s ease-in-out var(--foil-delay, 680ms) infinite;
+  }
+  #home-panel:not([hidden]) .stage-sparks i { animation: arcade-spark 3.1s ease-in-out infinite; }
+  #home-panel:not([hidden]) .stage-sparks i:nth-child(2) { animation-delay: -1.2s; }
+  #home-panel:not([hidden]) .stage-sparks i:last-child { animation-delay: -2s; }
+  #home-panel:not([hidden]) .home-intro { animation: arcade-title-in 380ms steps(9, end) backwards; }
+  #home-panel:not([hidden]) #home-title {
+    transform-origin: 48% 62%;
+    animation: arcade-wordmark-float 5.8s ease-in-out infinite;
+  }
+  #home-panel:not([hidden]) .club-doors button { animation: arcade-key-in 350ms steps(9, end) backwards; }
+  #home-panel:not([hidden]) .club-doors button:nth-child(2) { animation-delay: 85ms; --tile-phase: -1.5s; }
+  #home-panel:not([hidden]) .club-doors button:nth-child(3) { animation-delay: 170ms; --tile-phase: -3s; }
+  #home-panel:not([hidden]) .club-doors i { animation: arcade-tile-float 4.6s ease-in-out var(--tile-phase, 0s) infinite; }
+  .club-doors button:is(:hover, :focus-visible) em::before { animation: arcade-arrow 820ms steps(3, end) 2; }
+  .club-doors button:is(:hover, :focus-visible) i::before { animation: arcade-pip 400ms steps(7, end); }
+  #setup-dialog .club-doors button { transition: transform 100ms steps(3, end), filter 100ms; }
+  .club-home:has(#mode-join:is(:hover, :focus-visible)) .poster-back-right { --fan-x: 16%; --fan-y: 0%; --fan-angle: 15deg; }
+  .club-home:has([data-open-collection]:is(:hover, :focus-visible)) .poster-back-left { --fan-x: -16%; --fan-y: 0%; --fan-angle: -16deg; }
+  body :is(#room-panel button, #blitz-round-notice button, .settings-actions button, .collection-primary,
+    .collection-secondary, .collection-tab, .avatar-apply, .collection-preview-equip, .actions .action, #next):enabled:active { translate: 0 2px; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .wordmark-foil {
+    --foil-delay: 1.45s;
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask: var(--overdraw-wordmark) center / contain no-repeat;
+    mask: var(--overdraw-wordmark) center / contain no-repeat;
+  }
+}
+@media (hover: hover) {
+  #setup-dialog .club-doors button:hover { filter: brightness(1.08); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #setup-dialog .club-doors button:hover:not(:active) { transform: translate(-2px, -2px); }
+}
+@media (forced-colors: active) {
+  body:has(#setup-dialog[open][data-page="home"]) .menu-atmosphere { display: none; }
+  body.portrait-game #setup-dialog[data-page="home"]::backdrop { background: Canvas; }
+  .club-home::before, .club-home::after { content: none; }
+  #setup-dialog :is(.club-brand, .club-network) { color: CanvasText; }
+  #setup-dialog .club-doors button { border-color: ButtonText; }
+}
+@keyframes arcade-deal-in {
+  from { opacity: .35; transform: translate(-14px, 15px) rotate(-5deg); }
+  70% { opacity: 1; transform: translate(1px, -2px); }
+  to { transform: none; }
+}
+@keyframes arcade-fan-open {
+  from { transform: none; }
+  to { transform: translate(var(--fan-x), var(--fan-y)) rotate(var(--fan-angle)); }
+}
+@keyframes arcade-fan-sway {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: var(--reach) -1.3%; rotate: var(--sway); }
+}
+@keyframes arcade-card-idle {
+  0%, 100% { transform: none; }
+  42% { transform: translate(.9%, -2.4%) rotate(1.45deg); }
+  76% { transform: translate(-.65%, -.8%) rotate(-.85deg); }
+}
+@keyframes arcade-wordmark-float {
+  0%, 100% { transform: none; }
+  38% { transform: translate(.45%, -3px) rotate(.7deg); }
+  74% { transform: translate(-.35%, -1px) rotate(-.5deg); }
+}
+@keyframes arcade-foil {
+  0% { opacity: 0; transform: translateX(-110%); }
+  9% { opacity: .9; }
+  27% { opacity: .9; }
+  38%, 100% { opacity: 0; transform: translateX(110%); }
+}
+@keyframes arcade-light-drift {
+  from { transform: translate(-4%, 2%) rotate(-1deg); }
+  to { transform: translate(5%, -3%) rotate(1deg); }
+}
+@keyframes arcade-dust-drift {
+  from { transform: translate(0, 12px); }
+  to { transform: translate(14px, -12px); }
+}
+@keyframes arcade-diamond-drift {
+  0%, 100% { translate: 0 0; opacity: .32; }
+  50% { translate: 5px -10px; opacity: .72; }
+}
+@keyframes arcade-tile-float {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-1.5px) rotate(-2.5deg); }
+}
+@keyframes arcade-spark {
+  0%, 100% { opacity: .7; scale: .75; }
+  42% { opacity: 1; scale: 1.1; }
+  72% { opacity: .35; scale: .6; }
+}
+@keyframes arcade-title-in {
+  from { opacity: .45; translate: 0 -7px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes arcade-key-in {
+  from { opacity: .45; translate: 16px 0; }
+  70% { opacity: 1; translate: -2px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes arcade-arrow { 0%, 100% { translate: 0; } 50% { translate: 3px; } }
+@keyframes arcade-pip { 0%, 100% { rotate: 0deg; } 40% { rotate: -9deg; } 75% { rotate: 4deg; } }

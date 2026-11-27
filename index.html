@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b19">
+  <title>OVERDRAW · Card Duel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="balatro.css">
+  <link rel="stylesheet" href="energy.css">
+  <link rel="stylesheet" href="match.css">
+  <link rel="stylesheet" href="portrait-table.css">
+  <link rel="stylesheet" href="portrait-dialogs.css">
+  <link rel="stylesheet" href="assets/overdraw-wordmark.css">
+  <link rel="stylesheet" href="portrait-frame.css">
+  <link rel="stylesheet" href="portrait-art.css">
+  <link rel="stylesheet" href="assets/poker-chip.css">
+    <link rel="stylesheet" href="assets/ability-ui.css">
+    <link rel="stylesheet" href="card-finishes.css">
+    <link rel="stylesheet" href="collection-ui.css">
+  <link rel="stylesheet" href="collection-preview.css">
+  <link rel="stylesheet" href="deck-collection.css">
+  <link rel="stylesheet" href="blitz-packs.css">
+  <link rel="stylesheet" href="blitz-round-ui.css">
+  <link rel="stylesheet" href="search-cards.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <link rel="stylesheet" href="avatars.css">
+  <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="salon.css">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="outcomes.css">
+</head>
+<body class="portrait-game">
+  <div class="menu-atmosphere" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="portrait-shell">
+    <header class="portrait-header">
+      <button type="button" class="header-collection-entry" data-open-collection aria-label="Collection and packs" aria-haspopup="dialog" aria-controls="collection-dialog" title="Collection">
+        <span class="collection-entry-stack" aria-hidden="true"><span class="skin-back" data-owned-card-back><span class="skin-glyph"></span></span></span>
+      </button>
+      <h1 class="logo" aria-label="Overdraw">OVER<span>DRAW</span></h1>
+      <button type="button" class="settings-toggle" aria-label="Table settings" aria-haspopup="dialog" aria-controls="settings-dialog">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M9 2h6v3h3V4h2v2h-1v3h3v6h-3v3h1v2h-2v-1h-3v3H9v-3H6v1H4v-2h1v-3H2V9h3V6H4V4h2v1h3V2Zm1 6v2H8v4h2v2h4v-2h2v-4h-2V8h-4Z"/>
+        </svg>
+      </button>
+    </header>
+    <main class="arena" aria-label="Card table">
+      <div class="table">
+        <section class="seat bot-seat" aria-label="Opponent">
+          <div class="bot-profile seat-title">
+            <img class="rival-avatar" src="/assets/avatars/fox.webp" alt="" width="80" height="80">
+            <strong id="bot-name">Opponent</strong>
+            <span id="bot-status">Waiting for your turn</span>
+            <span class="match-tally" title="Duel score. First to 3 points wins.">You <b id="pw">0</b> · <b id="bw">0</b> Opponent</span>
+            <div id="bot-abilities" class="ability-rack" aria-label="Opponent’s ability"></div>
+          </div>
+          <div id="bot-hand" class="hidden-hand" aria-label="Opponent’s hand"></div>
+          <div id="bot-table" class="cards played" aria-label="Opponent’s played cards"></div>
+          <div class="value" id="bot-total" aria-label="Opponent’s total">0 <small>/ 21</small></div>
+        </section>
+        <div class="table-center">
+          <span id="round">Round 1</span>
+          <span class="center-chip deck" aria-hidden="true">♠</span>
+          <span class="pot-label">Pot <b id="pot">0 SOL</b></span>
+        </div>
+        <section class="seat player-seat" aria-label="Your played cards">
+          <div id="player-table" class="cards played"></div>
+          <div class="value seat-title" id="player-total" aria-label="Your total">0 <small>/ 21</small></div>
+          <span id="player-status" class="sr-only">Your turn</span>
+        </section>
+        <section class="hand-area" aria-label="Your hand and actions">
+          <div class="hand-caption">
+            <span class="hand-owner"><img class="player-avatar" src="/assets/avatars/fox.webp" alt="" width="24" height="24">Your hand</span>
+            <span id="hint" class="sr-only">Choose a card</span>
+            <span id="message" class="action-note" role="status" aria-live="polite">Your turn</span>
+          </div>
+          <div class="hand-controls">
+            <div id="player-hand" class="cards hand"></div>
+            <div id="player-abilities" class="ability-rack" aria-label="Your ability"></div>
+          </div>
+          <div class="actions">
+            <button id="play" class="action play" title="Play the selected card (1)" aria-keyshortcuts="1">Play</button>
+            <button id="swap" class="action swap" title="Swap up to two cards over the whole duel (2)" aria-keyshortcuts="2">Swap<small>2/2 per duel</small></button>
+            <button id="stand" class="action stand" title="Stand on your total (3)" aria-keyshortcuts="3">Stand</button>
+          </div>
+        </section>
+        <div id="ability-toast" class="ability-toast" role="status" aria-live="polite" hidden></div>
+        <div class="result" id="result" role="region" aria-labelledby="result-title" hidden>
+          <div id="result-art" class="outcome-art" aria-hidden="true"></div>
+          <span id="result-kicker"></span>
+          <h2 id="result-title"></h2>
+          <p id="result-detail"></p>
+          <button id="next" class="action play">Next round →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog"><button class="close-settings" aria-label="Close settings">×</button></form>
+    <h2 id="settings-title">Table settings</h2>
+    <dl class="settings-stats">
+      <div><dt>Devnet wallet</dt><dd id="balance">— SOL</dd></div>
+      <div><dt>Your stake</dt><dd id="bet-display">0 SOL</dd></div>
+      <div><dt>Cards in the deck</dt><dd id="deck-count">46</dd></div>
+      <div><dt>Round value</dt><dd><span id="round-value">1</span> <span id="stake-label">point</span></dd></div>
+    </dl>
+    <div class="settings-actions">
+      <button type="button" data-last-escrow hidden>Last stake</button>
+      <button id="sound" aria-label="Enable sound">Sound off</button>
+      <button id="rules">Rules</button>
+      <button type="button" data-open-leaderboard aria-haspopup="dialog" aria-controls="leaderboard-dialog">Leaderboard</button>
+      <button id="restart" class="restart">Leave duel</button>
+    </div>
+  </dialog>
+
+  <dialog id="setup-dialog" class="salon-lobby" aria-labelledby="home-title" data-page="home">
+    <div class="club-mast">
+      <span class="club-brand"><i aria-hidden="true">♠</i> Halwa Games</span>
+      <span class="club-network"><i aria-hidden="true"></i> Solana Devnet</span>
+    </div>
+    <div id="home-panel" class="club-home">
+      <div class="club-stage" aria-hidden="true">
+        <div class="stage-sparks"><i></i><i></i><i></i></div>
+        <div class="poster-stack">
+          <div class="poster-back poster-back-left"></div>
+          <div class="poster-back poster-back-right"></div>
+          <div class="dealer-print">
+            <img src="/assets/salon/pixel-dealer.webp" alt="" width="320" height="400" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+      <div class="home-intro">
+        <h2 id="home-title" aria-label="Overdraw">OVER<span>DRAW</span><span class="wordmark-foil" aria-hidden="true"></span></h2>
+        <p>Get close to 21 without going over.<br>Two players, one deck.</p>
+      </div>
+      <nav class="club-doors" aria-label="Main menu">
+        <button type="button" id="mode-create" aria-controls="room-panel">
+          <i aria-hidden="true"></i><span><b>Create a room</b><small>Set the stake and invite a player</small></span><em aria-hidden="true"></em>
+        </button>
+        <button type="button" id="mode-join" aria-controls="room-panel">
+          <i aria-hidden="true"></i><span><b>Join a room</b><small>Choose a table or enter a room code</small></span><em aria-hidden="true"></em>
+        </button>
+        <button type="button" data-open-collection aria-haspopup="dialog" aria-controls="collection-dialog">
+          <i aria-hidden="true"></i><span><b>Collection</b><small>Browse cards, skins, and packs</small></span><em aria-hidden="true"></em>
+        </button>
+      </nav>
+    </div>
+    <section id="room-panel" hidden>
+      <div class="room-nav">
+        <button type="button" id="room-back">← Back to menu</button>
+        <div class="room-profile">
+          <span id="avatar-feedback" class="avatar-feedback" role="status"></span>
+          <button type="button" id="choose-avatar" class="avatar-trigger" aria-haspopup="dialog" aria-controls="avatar-picker" aria-label="Choose an avatar">
+            <img class="setup-portrait" src="/assets/avatars/fox.webp" alt="" width="38" height="38"><span>Avatar</span>
+          </button>
+        </div>
+      </div>
+      <h2 id="setup-title" tabindex="-1">Create a room</h2>
+      <div class="room-form-grid">
+        <div class="room-options">
+          <div id="create-panel">
+            <label for="bet-input" class="bet-label">Stake per player · Devnet SOL</label>
+            <div class="bet-controls">
+              <button type="button" disabled id="bet-minus" aria-label="Decrease stake">−</button>
+              <input disabled id="bet-input" type="number" inputmode="decimal" min="0.000000001" step="0.000000001" value="0.01">
+              <button type="button" disabled id="bet-plus" aria-label="Increase stake">+</button>
+            </div>
+            <div class="bet-presets">
+              <button disabled data-bet="0.001">0.001</button><button disabled data-bet="0.01">0.01</button>
+              <button disabled data-bet="0.05">0.05</button><button disabled data-bet="0.1">0.1</button>
+            </div>
+          </div>
+          <section id="join-panel" aria-label="Open rooms" hidden>
+            <div class="room-list-heading"><label for="room-code-input">Open rooms</label><button type="button" id="refresh-rooms">Refresh</button></div>
+            <input id="room-code-input" aria-label="Find a room by code" placeholder="Room code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <div id="room-list" role="group" aria-label="Available seats"></div>
+            <p id="room-list-status" role="status"></p>
+          </section>
+          <div class="setup-bank">
+            <div><span id="setup-wallet">Devnet wallet</span><strong><b id="setup-balance">—</b> SOL</strong></div>
+            <button type="button" id="connect-balance">Connect</button>
+          </div>
+        </div>
+        <div class="room-loadout">
+          <h3>Choose your ability</h3><div id="ability-choices" class="ability-choices"></div>
+          <p id="ability-description" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="setup-note" id="setup-stake-note" role="status"></p>
+      <p id="setup-error" role="status"></p>
+      <button disabled id="start-match" class="action play">Create a room</button>
+      <div class="room-extras">
+        <button type="button" data-open-leaderboard aria-haspopup="dialog" aria-controls="leaderboard-dialog">Leaderboard</button>
+        <button type="button" data-last-escrow hidden>Last stake</button>
+      </div>
+    </section>
+  </dialog>
+  <dialog id="avatar-picker" aria-labelledby="avatar-title">
+    <div class="avatar-heading"><h2 id="avatar-title">Choose an avatar</h2><button type="button" id="close-avatar" aria-label="Close avatar picker">×</button></div>
+    <form id="avatar-form">
+      <fieldset id="avatar-options"><legend class="sr-only">Characters</legend></fieldset>
+      <p class="avatar-save-note" id="avatar-save-note" role="status">Connect your wallet to use this avatar on all your devices.</p>
+      <button type="submit" class="avatar-apply">Connect and save</button>
+      <button type="button" id="use-guest-avatar" class="avatar-local">Use on this device only</button>
+    </form>
+  </dialog>
+  <dialog id="escrow-dialog" aria-labelledby="escrow-title">
+    <form method="dialog"><button type="submit" aria-label="Close escrow">×</button></form>
+    <h2 id="escrow-title">SOL escrow</h2><p id="escrow-summary" role="status"></p>
+    <div id="escrow-links"></div><button type="button" id="escrow-recover" hidden>Refund expired stakes</button>
+  </dialog>
+  <dialog id="leaderboard-dialog" aria-labelledby="leaderboard-title">
+    <div class="leaderboard-heading">
+      <h2 id="leaderboard-title">Leaderboard</h2>
+      <form method="dialog"><button type="submit" aria-label="Close leaderboard">×</button></form>
+    </div>
+    <div class="leaderboard-sort" role="group" aria-label="Rank players by">
+      <button type="button" data-ranking="byWins" aria-pressed="true">By wins</button>
+      <button type="button" data-ranking="byWinnings" aria-pressed="false">By winnings</button>
+    </div>
+    <p id="leaderboard-description">Top 10 wallets by completed duels won.</p>
+    <table id="leaderboard-table" aria-describedby="leaderboard-description" hidden>
+      <thead><tr>
+        <th scope="col" aria-label="Rank">#</th><th scope="col">Wallet</th>
+        <th scope="col" data-metric="byWins" aria-sort="descending">Wins</th><th scope="col" data-metric="byWinnings">Winnings (SOL)</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="leaderboard-status" role="status"></p>
+    <button type="button" id="leaderboard-retry" hidden>Retry</button>
+  </dialog>
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <button class="close" aria-label="Close rules">×</button>
+
+    <h2 id="rules-title">How to play</h2>
+    <p>You start with three cards in your hand. Choose a card and select Play to add it to your total and draw a new card. Swap replaces a card and uses your turn. Each player gets two swaps <span id="swap-rule-scope">for the entire duel</span>. Select Stand to keep your total and end your turns for the round.</p>
+    <p>Beat your opponent’s total without going over 21. Aces count as 1 or 11. Jacks, queens, and kings count as 10. At exactly 21, you stand automatically. Going over 21 loses the round. Equal totals are a draw. The first player to reach 3 points wins the duel.</p>
+    <p>Choose one ability for the duel. You can use it once per round without spending your turn.</p>
+    <p><b>Third Eye</b> reveals your opponent’s hand for the rest of the round.<br>
+       <b>Double Points</b> doubles the points awarded for the round.<br>
+       <b>Rewind</b> lets you remove your last played card before you stand.<br>
+       <b>Seal</b> blocks your opponent’s swaps for the rest of the round.</p>
+    <p>Set a stake and create a room, or join one from the room list, an invite link, or a room code. Each player needs their own Solana Devnet wallet.</p>
+    <p>Both players sign the same transaction and put up equal stakes. The host covers the refundable escrow deposit and the network fee for the stakes. Players take turns paying for each deal. When the duel ends, the program pays the pot to the winner and returns the deposit to the host.</p>
+    <p>Cancel before the first deal and both stakes are refunded. After the deal, you forfeit if you leave or take more than five minutes on your turn. If both players disconnect, both stakes are refunded. Once escrow expires, open Last stake to request a refund. Network fees go to Solana.</p>
+    <button class="action play close-rules">Back to the table</button>
+  </dialog>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="table-settings.js"></script>
+</body>
+</html>
+

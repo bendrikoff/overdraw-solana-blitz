@@ -1,0 +1,13 @@
+node_modules/
+target/
+.anchor/
+.DS_Store
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+coin-referee.json*
+*-keypair.json
+overdraw-devnet-keys/
