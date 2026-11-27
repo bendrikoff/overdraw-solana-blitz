@@ -1,43 +1,43 @@
-# Коллекционные карты Overdraw · Solana Devnet
+# Overdraw collectible cards on Solana Devnet
 
-Открытие выдаёт три игральные карты. У каждого экземпляра собственные номинал, масть и узор. Генератор сохраняет готовую лицевую сторону с угловыми индексами, игральными знаками или портретом, отдельную рубашку и JSON Metaplex. Обе стороны воспроизводятся теми же модулями узоров и пиксельной иллюстрации, что и в браузерной игре.
+Opening a pack gives you three playing cards. Each instance has its own rank, suit and pattern. The generator exports a complete card face with corner indices and either pips or a court portrait, a separate card back, and Metaplex JSON metadata. Both sides use the same pattern and pixel-art modules as the browser game.
 
-## Экспорт набора
+## Export a pack
 
-Понадобится Node.js 20+. Возьмите `packId` и `openingSeed` из нужного локального открытия. Типы наборов в этой версии — `classic` и `atelier`. Начальное значение — 32 байта в виде 64 строчных hex-символов. Ровно по этим данным можно повторить выдачу.
+Use Node.js 20 or later. Take the `packId` and `openingSeed` from the local opening you want to reproduce. This version supports `classic` and `atelier`. The seed is 32 bytes encoded as 64 lowercase hexadecimal characters. The same pack ID and seed reproduce all three cards.
 
 ```powershell
 cd nft
 $published = "https://example.com/overdraw/drops"
 $pack = "classic"
-$openingSeed = "<64 hex-символа исходного открытия>"
+$openingSeed = "<64 lowercase hex characters from the original opening>"
 npm run metadata -- $published "./export" $pack $openingSeed
 ```
 
-Замените адрес на финальный публичный HTTPS-каталог. Для пробного экспорта можно создать новое случайное значение командой `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Экспорт выполняется локально. SDK и кошелёк на этом шаге не нужны.
+Replace the example URL with the public HTTPS directory where you will host the files. For a trial export, generate a fresh seed with `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. The export runs locally and requires neither a wallet nor the Metaplex SDK.
 
-Опубликуйте содержимое папки `export` по адресу `$published`, сохраняя вложенные каталоги и точные байты SVG. В ней будут `collection.json`, обложка коллекции и по три файла на каждую позицию. В `slot-0-front.svg` лежит готовая лицевая сторона первой карты, в `slot-0-back.svg` — её рубашка. Команда выводит позицию, карту (например, Q♥), семейство, идентификатор и URI метаданных. Файлы экземпляров записываются в отдельную ветку `overdraw-instance-v2/`. Для новых карт можно использовать исходную коллекцию. Повтор экспорта даёт те же файлы.
+Publish the contents of `export` at `$published`, preserving the subdirectories and the exact SVG bytes. The directory contains `collection.json`, the collection cover and three files per slot. For the first card, `slot-0-front.svg` is the complete face and `slot-0-back.svg` is its back. The command prints the slot, card (such as Q♥), pattern family, instance ID and metadata URI. Local instance files go under `overdraw-instance-v2/`. New cards can use the original collection. Repeating the export with the same inputs reproduces the same files.
 
-## Что записывается
+## Metadata fields
 
-| Поле в `properties.overdraw` | Значение |
+| Field in `properties.overdraw` | Value |
 | --- | --- |
-| `schema`, `pack_algorithm` | `overdraw-instance-v2` и `overdraw-pack-v1` |
-| `pack_id`, `opening_seed`, `slot` | Тип, исходные 32 байта открытия и позиция от 0 до 2 |
-| `instance_id`, `seed` | Идентификатор `od1-<seed>` и отдельные 32 байта конкретной карты |
-| `skin_id`, `rarity`, `finish` | Семейство узора, редкость и отделка игрового каталога |
-| `identity_algorithm`, `rank`, `suit`, `card_key` | `overdraw-card-v1` выводит из индивидуального seed номинал, масть и обозначение карты, например `Q`, `♥`, `Q♥` |
-| `renderer_version`, `face_version`, `foil_version` | Версии семейного узора, полной композиции лица и цветной отделки — сейчас 1 |
-| `back_sha256`, `front_sha256` | Отпечатки точных байтов двух SVG, закодированных в UTF-8 |
-| `source` | `local-unverified` для локального пака, `magicblock-vrf-devnet` для подтверждённого открытия |
+| `schema`, `pack_algorithm` | `overdraw-instance-v2` and `overdraw-pack-v1` for a local export. |
+| `pack_id`, `opening_seed`, `slot` | Pack type, original 32-byte opening seed and slot from 0 to 2. |
+| `instance_id`, `seed` | Instance ID (`od1-<seed>`) and the 32-byte seed for this card. |
+| `skin_id`, `rarity`, `finish` | Pattern family, rarity and finish from the game catalog. |
+| `identity_algorithm`, `rank`, `suit`, `card_key` | `overdraw-card-v1` derives the rank, suit and card key from the individual seed, for example `Q`, `♥` and `Q♥`. |
+| `renderer_version`, `face_version`, `foil_version` | Versions of the pattern renderer, complete face and color finish. All three are currently `1`. |
+| `back_sha256`, `front_sha256` | SHA-256 hashes of the exact UTF-8 bytes of the two SVGs. |
+| `source` | `local-unverified` for a local pack or `magicblock-vrf-devnet` for a verified opening. |
 
-В `image` записывается полная лицевая сторона, в `properties.files` — лицо и рубашка. Номинал и масть вычисляются через `deriveCardIdentity(seed)`. Поля NFT, позиция набора и отпечатки обеих сторон сверяются при выпуске и при чтении. На лице сохранены пиксельные иллюстрации из `face-art.js`, цветной узор и индексы в противоположных углах. Одинаковый номинал ещё не означает одинаковое оформление.
+The `image` field points to the complete face. `properties.files` lists both the face and the back. `deriveCardIdentity(seed)` determines the rank and suit. Minting and verification both check the NFT fields, pack slot and hashes of both sides. The face combines pixel art from `face-art.js`, the colored pattern and indices in opposite corners. Cards of the same rank can have different artwork.
 
-Проверка `overdraw-instance-v1` использует прежнее представление с рубашкой в `image` и прежним прозрачным орнаментом во втором SVG. Старые URI, хеши и квитанции остаются проверяемыми через `verify-instance`. Новый выпуск использует версию 2 для локальных паков и версию 3 для подтверждённых открытий в Devnet.
+The `overdraw-instance-v1` verifier uses the original card back in `image` and the original transparent face overlay in the second SVG. You can still verify those URIs, hashes and receipts with `verify-instance`. New local mints use version 2. Mints from verified Devnet openings use version 3.
 
-## Выпуск конкретного экземпляра
+## Mint a specific card
 
-В каталоге `nft` установите SDK и укажите файл кошелька с тестовыми SOL. Храните его за пределами проекта и сайта. Создайте коллекцию один раз этим ключом.
+From the `nft` directory, install the SDK and set the path to a wallet keypair funded with Devnet SOL. Keep that file outside the project and the website directory. Use this key to create the collection once.
 
 ```powershell
 npm install --include=dev
@@ -45,39 +45,39 @@ $env:OVERDRAW_DEVNET_KEYPAIR = "C:\keys\overdraw-devnet.json"
 npm run create-collection -- "$published/collection.json"
 ```
 
-Скопируйте `skin`, `id` и URI `metadata` из строки экспорта нужной позиции. Подставьте адрес созданной коллекции и получателя.
+Copy `skin`, `id` and the `metadata` URI from the same slot in the export output. Enter the collection address and the recipient’s wallet address.
 
 ```powershell
-$family = "<skin из вывода генератора>"
-$instance = "<id из той же строки>"
-$metadata = "<полный HTTPS URI из той же строки>"
-$collection = "<адрес коллекции>"
-$recipient = "<адрес получателя>"
+$family = "<skin from the export output>"
+$instance = "<id from the same row>"
+$metadata = "<full HTTPS metadata URI from the same row>"
+$collection = "<collection address>"
+$recipient = "<recipient wallet address>"
 npm run mint-instance -- $family $collection $recipient $metadata $instance
 ```
 
-Перед отправкой CLI повторяет выдачу по `opening_seed`, проверяет номинал и масть по персональному seed и сверяет скачанные SVG с общим рендером. В Core записываются семейство, индивидуальный seed, позиция, номинал, масть, обозначение карты, версия узора, источник, первоначальный получатель и хеш данных выдачи. После подтверждения CLI проверяет созданную запись. Повтор с тем же ключом, коллекцией и идентификатором использует прежний адрес NFT.
+Before sending the transaction, the CLI reproduces the pack from `opening_seed`, verifies the rank and suit from the individual card seed, and compares the downloaded SVGs with the shared renderer’s output. The Core record includes the family, individual seed, slot, rank, suit, card key, pattern version, source, original recipient and a hash of the issuance data. After confirmation, the CLI verifies the new record. Repeating the command with the same minting key, collection and instance ID uses the same NFT address.
 
-Владелец или организатор может отдельно проверить NFT. Эта команда читает Devnet и не требует ключа. Если NFT передали, укажите адрес текущего владельца.
+An owner or event organizer can independently verify an NFT. This command reads public Devnet data and requires no keypair. If the NFT has been transferred, supply the current owner’s address.
 
 ```powershell
-npm run verify-instance -- "<адрес NFT>" $collection "<текущий владелец>" $instance
+npm run verify-instance -- "<NFT address>" $collection "<current owner address>" $instance
 ```
 
-## Подтверждённое открытие с VRF
+## Export a verified VRF opening
 
-После открытия пака в режиме Solana Devnet возьмите адрес аккаунта открытия и публичный адрес кошелька игрока. Из папки `nft` установите зависимости основной игры, укажите ID развёрнутой программы Overdraw из своего доверенного конфигурационного файла и выполните экспорт.
+After opening a pack on Solana Devnet, copy the opening account address and the public address of the wallet that bought the pack. From `nft`, install the main game’s dependencies and set `OVERDRAW_PROGRAM_ID` from your trusted deployment configuration.
 
 ```powershell
 npm --prefix .. install
-$env:OVERDRAW_PROGRAM_ID = "<адрес развёрнутой программы Overdraw>"
-$opening = "<адрес аккаунта открытия пака в Devnet>"
-$owner = "<кошелёк, открывший пак>"
+$env:OVERDRAW_PROGRAM_ID = "<deployed Overdraw program address>"
+$opening = "<Devnet pack opening account address>"
+$owner = "<wallet that opened the pack>"
 npm run metadata -- $published "./export" --devnet $opening $owner
 ```
 
-Экспорт делает запрос на чтение к Devnet и записывает файлы локально. Он берёт тип пака и 32 байта случайности из финализированного аккаунта, проверяет адрес программы и PDA открытия, кошелёк и назначение запроса. Каждая из трёх записей содержит адрес открытия, кошелёк, адрес программы, nonce и позицию карты. Экспорт не требует ключа. `mint-instance` и `verify-instance` повторяют проверку на Devnet и заново вычисляют обе иллюстрации.
+The export reads Devnet and writes files locally without a signing key. It reads the pack type and 32 random bytes from the finalized account and checks the program ID, opening PDA, wallet and request kind. All three records include the opening address, wallet, program ID, nonce and card slot. Both `mint-instance` and `verify-instance` repeat the Devnet checks and regenerate both sides of each card.
 
-Первоначальным получателем NFT из такого пака должен быть кошелёк открытия. После передачи NFT используйте текущего владельца для `verify-instance`. Повторный вызов одним издателем для той же коллекции и карты использует прежний адрес Core. Защитить один слот от выпуска разными издателями в других коллекциях может отдельная инструкция получения NFT с отметкой об использовании позиции в программе.
+The original NFT recipient must be the wallet that opened the pack. After a transfer, pass the current owner to `verify-instance`. A repeat mint by the same issuer for the same collection and card uses the same Core address. Enforcing one mint per slot across different issuers and collections would require an on-chain claim instruction that marks the slot as used.
 
 [Metaplex Core](https://www.metaplex.com/docs/smart-contracts/core/create-asset) · [Solana Devnet](https://solana.com/docs/references/clusters) · [MagicBlock VRF](https://github.com/magicblock-labs/solana-vrf)
