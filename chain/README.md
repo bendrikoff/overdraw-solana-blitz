@@ -1,44 +1,44 @@
-# Программа Overdraw для Solana Devnet
+# Overdraw VRF program on Solana Devnet
 
-Программа сохраняет отдельную квитанцию для каждого открытия пака или раунда. В первой транзакции владелец подписывает создание PDA и запрос в базовую очередь MagicBlock VRF. Во второй транзакции оракул записывает 32 байта результата. Обе транзакции связаны адресом одной квитанции.
+The program stores a separate receipt for each pack opening or round. In the first transaction, the owner signs the creation of the opening account at a program-derived address (PDA) and requests randomness from the default MagicBlock VRF queue. In the second transaction, the oracle writes 32 random bytes to that account. The opening address links the two transactions.
 
-## Сборка и публикация
+## Build and deploy
 
-Нужны Node.js 20+, Rust и Solana CLI с командой `cargo build-sbf`. В официальном примере MagicBlock используются Solana 3.1.9, Rust 1.89 и Anchor 1.0.2. Команды ниже выполняются из корня Overdraw. На Windows можно использовать WSL.
+You need Node.js 20 or later, Rust and the Solana CLI with `cargo build-sbf`. The MagicBlock example used by this project uses Solana 3.1.9, Rust 1.89 and Anchor 1.0.2. Run the following commands from the Overdraw repository root. On Windows, you can use WSL.
 
-1. Для нового развертывания создайте отдельный ключ программы вне папки игры. Если ключ программы уже есть, используйте его. Для публикации потребуется также отдельный плательщик с тестовыми SOL в Devnet.
+1. For a new deployment, create a dedicated program keypair outside the game directory. Reuse the program keypair if you already have one. Deployment also requires a separate fee payer funded with Devnet SOL.
 
    ```sh
    mkdir -p ~/.config/solana
    solana-keygen new --silent --no-bip39-passphrase --outfile ~/.config/solana/overdraw-program.json
    ```
 
-2. Для запуска Rust-тестов и сборки sBPF выполните команду `build`. Скрипт синхронизирует открытый адрес программы в `declare_id!` и `Anchor.toml`. Бинарник появится в `~/.cache/overdraw-devnet/<PROGRAM_ID>/overdraw_vrf.so`.
+2. Run `build` to execute the Rust tests and build the sBPF program. The script sets the program’s public address in `declare_id!` and `Anchor.toml`. It writes the binary to `~/.cache/overdraw-devnet/<PROGRAM_ID>/overdraw_vrf.so`.
 
    ```sh
    node chain/devnet.mjs build ~/.config/solana/overdraw-program.json
    ```
 
-3. Для публикации подставьте путь к своему плательщику Devnet. Команда проверяет сеть через `getGenesisHash`, затем запускает тесты, собирает бинарник и отправляет его через Solana CLI. При повторной публикации с тем же ключом программы плательщик должен иметь право на обновление.
+3. Deploy with the path to your Devnet fee payer. The script checks the cluster with `getGenesisHash`, runs the tests, builds the binary and deploys it with the Solana CLI. To upgrade an existing deployment with the same program keypair, the fee payer must hold upgrade authority.
 
    ```sh
    node chain/devnet.mjs deploy ~/.config/solana/overdraw-program.json ~/.config/solana/devnet-payer.json
    ```
 
-4. После подтверждения исполняемого аккаунта скрипт сохранит открытый адрес в `chain/deployment.devnet.json`. Для существующего развертывания задайте `OVERDRAW_PROGRAM_ID` при запуске сервера. Через `OVERDRAW_RPC_URL` можно выбрать другой Devnet RPC. Адрес в исходном `declare_id!` служит шаблоном сборки.
+4. Once the script confirms that the account is executable, it saves the public address to `chain/deployment.devnet.json`. To use an existing deployment, set `OVERDRAW_PROGRAM_ID` when starting the server. Set `OVERDRAW_RPC_URL` to choose another Devnet RPC endpoint. The address in the source `declare_id!` is a build-time placeholder.
 
-## Проверка квитанции
+## Verify a receipt
 
-| Поле | Данные |
+| Field | What to check |
 | --- | --- |
-| Адрес | PDA по seed `opening`, публичному ключу владельца и 32 байтам nonce, под ID развернутой программы Overdraw |
-| Тип | 0 — классический пак, 1 — «Ателье», 2 — раунд |
-| Обязательство | 32 нулевых байта для пака. Для раунда — хеш, зафиксированный до запроса оракулу |
-| Источник | Базовая очередь MagicBlock `Cuj97ggrhhidhbu39TijNVqE74xvKJ69gDervRUXAxGh` |
-| Исполнение | Проверенный подписант обратного вызова — PDA с seed `identity` и ID Overdraw под программой MagicBlock VRF |
-| Результат | Потенциально любое значение из 32 байт. Статус подтверждения задаёт отдельное поле `fulfilled` |
+| Address | The PDA is derived under the deployed Overdraw program ID from the seed `opening`, the owner’s public key and the 32-byte nonce. |
+| Kind | `0` for Classic Pack, `1` for Atelier and `2` for a round. |
+| Commitment | A pack uses 32 zero bytes. A round uses the hash committed before the oracle request. |
+| Source | The default MagicBlock queue at `Cuj97ggrhhidhbu39TijNVqE74xvKJ69gDervRUXAxGh`. |
+| Callback signer | The verified signer is a PDA derived under the MagicBlock VRF program from the seed `identity` and the Overdraw program ID. |
+| Result | Any 32-byte value is valid randomness. The separate `fulfilled` flag indicates whether the oracle has returned a result. |
 
-Дискриминатор аккаунта — первые восемь байт SHA-256 от UTF-8 строки `account:Opening`. Общий префикс аккаунта занимает 138 байт. Оплаченный пак дополнительно содержит сумму покупки и адрес получателя. Границы указаны как полуинтервалы.
+The account discriminator is the first eight bytes of the SHA-256 hash of the UTF-8 string `account:Opening`. All receipts share a 138-byte prefix. A paid pack also records the purchase amount and recipient. The byte ranges below include the start offset and exclude the end offset.
 
 ```text
 8..40    owner
@@ -47,10 +47,10 @@
 73..105  commitment
 105      fulfilled
 106..138 randomness
-138..146 paid_lamports (u64 LE, только оплаченные паки)
-146..178 treasury (Pubkey, только оплаченные паки)
+138..146 paid_lamports (u64 LE, paid packs only)
+146..178 treasury (Pubkey, paid packs only)
 ```
 
-Для паков кошелёк подписывает инструкцию `buy_pack(nonce, kind, price_lamports)`. Программа проверяет цену и адрес кассы, переводит SOL и запрашивает случайность в одной транзакции. Инструкция `request_randomness` обслуживает раздачи. При повторном открытии экрана клиент может прочитать тот же PDA. Программа принимает один ответ на созданный запрос и сохраняет его для последующей проверки. Тесты проверяют формат квитанции, связь nonce с запросом, однократность исполнения и необходимые полномочия обратного вызова.
+For packs, the wallet signs `buy_pack(nonce, kind, price_lamports)`. In one transaction, the program checks the price and treasury address, transfers SOL and requests randomness. Rounds use `request_randomness`. When a player reopens the screen, the client reads the same PDA. The program accepts one response per request and stores it for later verification.
 
-[Инструкция MagicBlock VRF](https://docs.magicblock.gg/pages/verifiable-randomness-functions-vrfs/how-to-guide/quickstart) · [Публикация программ Solana](https://solana.com/docs/programs/deploying)
+The tests check the receipt format, the link between nonce and request, single fulfillment and the required callback authority. [MagicBlock VRF quickstart](https://docs.magicblock.gg/pages/verifiable-randomness-functions-vrfs/how-to-guide/quickstart) · [Deploying Solana programs](https://solana.com/docs/programs/deploying)
